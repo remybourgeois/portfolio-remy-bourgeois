@@ -17,6 +17,17 @@
   to = "/favicon.png"
   status = 200
 
+# Only Racing vit sur son propre site Netlify (only-racing.remybourgeois.com) :
+# cette adresse du Lab n'est qu'un raccourci à partager, qui y renvoie.
+[[redirects]]
+  from = "/only-racing"
+  to = "https://only-racing.remybourgeois.com/"
+  status = 302
+[[redirects]]
+  from = "/only-racing/*"
+  to = "https://only-racing.remybourgeois.com/"
+  status = 302
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
