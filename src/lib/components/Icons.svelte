@@ -28,6 +28,7 @@
     | 'Menu'
     | 'MessageSquare'
     | 'RefreshCw'
+    | 'Send'
     | 'Speaker'
     | 'SpeakerOff'
     | 'Wifi'
@@ -88,6 +89,11 @@
   {:else if name === 'Mail'}
     <rect width="20" height="16" x="2" y="4" rx="2" />
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  {:else if name === 'Send'}
+    <path
+      d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+    />
+    <path d="m21.854 2.147-10.94 10.939" />
   {:else if name === 'Linkedin'}
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect width="4" height="12" x="2" y="9" />
