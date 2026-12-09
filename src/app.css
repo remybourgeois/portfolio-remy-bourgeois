@@ -802,6 +802,136 @@ body {
   }
 }
 
+/* L'enveloppe de « M'écrire » se replie et devient un avion en papier. Les
+   deux dessins partagent la même case : l'enveloppe tourne et rétrécit,
+   l'avion se déplie à sa place avec le ressort, un rien plus tard. Le retour
+   est plus court que l'aller. Même garde que la flèche pour le survol ; le
+   focus clavier, lui, joue partout. */
+.btn-morph {
+  display: inline-grid;
+}
+.btn-morph > * {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.22s ease-in,
+    opacity 0.18s ease-in;
+}
+.btn-morph-to {
+  transform: rotate(40deg) scale(0.3);
+  opacity: 0;
+}
+.btn-press:focus-visible .btn-morph-from {
+  transform: rotate(-40deg) scale(0.3);
+  opacity: 0;
+}
+.btn-press:focus-visible .btn-morph-to {
+  transform: translate(1px, -1px);
+  opacity: 1;
+  transition:
+    transform 0.62s var(--ease-spring) 0.12s,
+    opacity 0.12s ease-out 0.12s;
+}
+/* Au clic (`takeoff`), l'avion recule, puis file dans l'axe de son nez en
+   laissant un trait derrière lui ; l'enveloppe revient ensuite avec le
+   ressort. `data-flown` la garde en place tant que le pointeur ou le focus
+   n'est pas reparti, sinon le survol remettrait aussitôt l'avion. */
+.btn-morph-trail {
+  overflow: visible;
+  opacity: 0;
+}
+.btn-morph-trail path {
+  stroke-dasharray: 0.3 1;
+  stroke-dashoffset: 0.3;
+}
+.btn-press[data-flown]:hover .btn-morph-from,
+.btn-press[data-flown]:focus-visible .btn-morph-from {
+  transform: none;
+  opacity: 1;
+}
+.btn-press[data-flown]:hover .btn-morph-to,
+.btn-press[data-flown]:focus-visible .btn-morph-to {
+  transform: rotate(40deg) scale(0.3);
+  opacity: 0;
+  transition: none;
+}
+.btn-press[data-fly] .btn-morph-from {
+  animation: btn-mail-back 0.5s var(--ease-spring) 0.6s both;
+}
+.btn-press[data-fly] .btn-morph-to {
+  animation: btn-takeoff 0.55s both;
+}
+.btn-press[data-fly] .btn-morph-trail {
+  animation: btn-trail-fade 0.4s linear 0.32s both;
+}
+.btn-press[data-fly] .btn-morph-trail path {
+  animation: btn-trail-run 0.4s cubic-bezier(0.5, 0, 0.7, 1) 0.32s both;
+}
+@keyframes btn-takeoff {
+  0% {
+    transform: translate(1px, -1px);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  42% {
+    transform: translate(-24%, 24%) scale(0.94);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(190%, -190%) scale(0.8);
+    opacity: 0;
+  }
+}
+@keyframes btn-trail-run {
+  from {
+    stroke-dashoffset: 0.3;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes btn-trail-fade {
+  0% {
+    opacity: 0;
+  }
+  25%,
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes btn-mail-back {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-press:hover .btn-morph-from {
+    transform: rotate(-40deg) scale(0.3);
+    opacity: 0;
+  }
+  .btn-press:hover .btn-morph-to {
+    transform: translate(1px, -1px);
+    opacity: 1;
+    transition:
+      transform 0.62s var(--ease-spring) 0.12s,
+      opacity 0.12s ease-out 0.12s;
+  }
+}
+
 /* ── Témoignage ──
    Replié : quatre lignes de `text-sm leading-relaxed` (4 × 22,75 px), la
    dernière estompée par un masque. Ouvert : la hauteur vient du composant, et
@@ -1015,6 +1145,17 @@ body {
   .btn-press[data-pressed] .btn-icon,
   .btn-press:hover .btn-icon-right {
     transform: none;
+  }
+  /* L'enveloppe devient quand même un avion, mais sans rotation ni ressort :
+     un simple fondu de l'une à l'autre. */
+  .btn-press .btn-morph > * {
+    transform: none;
+    transition: opacity 0.15s ease;
+  }
+  /* Pas de vol non plus : au clic, l'enveloppe revient simplement. */
+  .btn-press[data-fly] .btn-morph > *,
+  .btn-press[data-fly] .btn-morph-trail path {
+    animation: none;
   }
 }
 
