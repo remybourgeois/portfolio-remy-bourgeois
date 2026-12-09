@@ -2,6 +2,7 @@
 <script lang="ts">
   import { scrollLine } from '#lib/actions/scrollLine.ts';
   import { press } from '#lib/actions/press.ts';
+  import { takeoff } from '#lib/actions/takeoff.ts';
   import RevealOnScroll from '#lib/components/RevealOnScroll.svelte';
   import Icon from '#lib/components/Icons.svelte';
   import PageShell from '#lib/components/PageShell.svelte';
@@ -231,11 +232,12 @@
             target="_blank"
             rel="me noopener noreferrer"
             use:press
+            use:takeoff={true}
             class="btn-press inline-flex items-center gap-2 px-4 py-3 rounded-full border border-white/15 hover:border-white/35
                    text-white/60 hover:text-white text-xs min-h-[44px]
                    focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <Icon name="ExternalLink" size={12} className="btn-icon btn-icon-left" />
+            <Icon name="ExternalLink" size={12} className="btn-icon btn-icon-left btn-external" />
             {new URL(url).hostname.replace(/^www\./, '')}
           </a>
         </li>
