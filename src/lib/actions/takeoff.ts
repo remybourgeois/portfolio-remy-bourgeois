@@ -4,12 +4,12 @@
 const FLIGHT = 1100;
 
 /**
- * Fait décoller l'avion du bouton « M'écrire » au clic. Pose `data-fly` le
- * temps du vol, et `data-flown` jusqu'à ce que le pointeur ou le focus s'en
- * aille : tant qu'il est là, le survol ne remet pas l'avion, l'enveloppe
- * revenue reste une enveloppe. La mise en forme est dans app.css.
+ * Fait partir l'icône d'un bouton au clic, en posant `data-fly` le temps du
+ * vol. La mise en forme est dans app.css : chaque icône a son départ (l'avion
+ * de « M'écrire », la flèche, le lien externe, LinkedIn), et revient à l'état
+ * où est le bouton à ce moment-là, survolé ou non.
  *
- * Le clic n'est pas retenu : le lien `mailto:` s'ouvre pendant que l'avion part.
+ * Le clic n'est pas retenu : le lien s'ouvre pendant que l'icône part.
  */
 export function takeoff(node: HTMLElement, enabled: boolean) {
   if (!enabled) return;
@@ -20,22 +20,16 @@ export function takeoff(node: HTMLElement, enabled: boolean) {
     node.removeAttribute('data-fly');
     void node.offsetWidth;
     node.setAttribute('data-fly', '');
-    node.setAttribute('data-flown', '');
     clearTimeout(timer);
     timer = setTimeout(() => node.removeAttribute('data-fly'), FLIGHT);
   };
-  const leave = () => node.removeAttribute('data-flown');
 
   node.addEventListener('click', click);
-  node.addEventListener('pointerleave', leave);
-  node.addEventListener('blur', leave);
 
   return {
     destroy() {
       clearTimeout(timer);
       node.removeEventListener('click', click);
-      node.removeEventListener('pointerleave', leave);
-      node.removeEventListener('blur', leave);
     }
   };
 }

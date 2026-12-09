@@ -802,6 +802,152 @@ body {
   }
 }
 
+/* ── Gestes des icônes ──
+   Même grammaire que l'avion de « M'écrire » plus bas : au survol l'icône
+   annonce ce que fait le bouton, au clic (`takeoff`, `data-fly`) elle part
+   dans son sens puis revient. Les images clés n'ont ni début ni fin écrits :
+   l'icône repart de l'état où elle est et revient à celui où est le bouton à
+   ce moment-là, survolé ou non. Les distances sont en unités du dessin
+   (24 par côté), donc proportionnelles à la taille de l'icône. */
+.btn-arrow,
+.btn-external,
+.btn-linkedin {
+  overflow: visible;
+}
+
+/* Flèche : la pointe avance (règle commune plus haut) et la tige s'allonge
+   vers l'arrière. Au clic elle file à droite et une autre arrive par la
+   gauche. */
+.btn-arrow line {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  transition: transform 0.62s var(--ease-spring);
+}
+.btn-press:focus-visible .btn-arrow {
+  transform: translateX(4px);
+}
+.btn-press:focus-visible .btn-arrow line {
+  transform: scaleX(1.3);
+}
+.btn-press[data-fly] .btn-arrow {
+  animation: btn-arrow-fly 0.85s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes btn-arrow-fly {
+  16% {
+    transform: translateX(-3px);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  44% {
+    transform: translateX(240%);
+    opacity: 0;
+  }
+  48% {
+    transform: translateX(-200%);
+    opacity: 0;
+    animation-timing-function: var(--ease-spring);
+  }
+}
+
+/* Lien externe : la flèche sort de son cadre. Au clic elle s'en va en haut à
+   droite et une autre remonte de l'intérieur. */
+.btn-external polyline,
+.btn-external line {
+  transition: transform 0.62s var(--ease-spring);
+}
+.btn-press:focus-visible .btn-external :is(polyline, line) {
+  transform: translate(2.5px, -2.5px);
+}
+.btn-press[data-fly] .btn-external :is(polyline, line) {
+  animation: btn-external-fly 0.85s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes btn-external-fly {
+  16% {
+    transform: translate(-2px, 2px);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  44% {
+    transform: translate(13px, -13px);
+    opacity: 0;
+  }
+  48% {
+    transform: translate(-7px, 7px);
+    opacity: 0;
+    animation-timing-function: var(--ease-spring);
+  }
+}
+
+/* LinkedIn : le point du « i » se soulève. Au clic il saute et retombe en
+   s'écrasant un peu. */
+.btn-linkedin circle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.62s var(--ease-spring);
+}
+.btn-press:focus-visible .btn-linkedin circle {
+  transform: translateY(-3px);
+}
+.btn-press[data-fly] .btn-linkedin circle {
+  animation: btn-linkedin-hop 0.75s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes btn-linkedin-hop {
+  30% {
+    transform: translateY(-10px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  52% {
+    transform: translateY(1px) scale(1.3, 0.65);
+    animation-timing-function: var(--ease-spring);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-press:hover .btn-arrow line {
+    transform: scaleX(1.3);
+  }
+  .btn-shine:hover::after {
+    transform: translateX(130%) skewX(-18deg);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-press:hover .btn-external :is(polyline, line) {
+    transform: translate(2.5px, -2.5px);
+  }
+  .btn-press:hover .btn-linkedin circle {
+    transform: translateY(-3px);
+  }
+}
+
+/* ── Bouton lumineux (`glow`) ──
+   Pour l'action unique d'une page (le retour depuis la 404). Le halo vient
+   des tokens `--shadow-glow-*`, posés par les classes du composant ; ici, le
+   reflet : une bande claire qui traverse le bouton au survol, une seule fois,
+   et se remet en place sans transition quand le pointeur repart. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.62s var(--ease-spring),
+    box-shadow 0.4s ease;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 28%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
 /* L'enveloppe de « M'écrire » se replie et devient un avion en papier. Les
    deux dessins partagent la même case : l'enveloppe tourne et rétrécit,
    l'avion se déplie à sa place avec le ressort, un rien plus tard. Le retour
@@ -832,9 +978,10 @@ body {
     opacity 0.12s ease-out 0.12s;
 }
 /* Au clic (`takeoff`), l'avion recule, puis file dans l'axe de son nez en
-   laissant un trait derrière lui ; l'enveloppe revient ensuite avec le
-   ressort. `data-flown` la garde en place tant que le pointeur ou le focus
-   n'est pas reparti, sinon le survol remettrait aussitôt l'avion. */
+   laissant un trait derrière lui. Ce qui revient dépend du pointeur : s'il est
+   encore sur le bouton (ou si le focus clavier y est), un avion se repose à la
+   même place, puisque c'est l'état survolé ; sinon, au toucher par exemple,
+   c'est l'enveloppe qui revient avec le ressort. */
 .btn-morph-trail {
   overflow: visible;
   opacity: 0;
@@ -842,17 +989,6 @@ body {
 .btn-morph-trail path {
   stroke-dasharray: 0.3 1;
   stroke-dashoffset: 0.3;
-}
-.btn-press[data-flown]:hover .btn-morph-from,
-.btn-press[data-flown]:focus-visible .btn-morph-from {
-  transform: none;
-  opacity: 1;
-}
-.btn-press[data-flown]:hover .btn-morph-to,
-.btn-press[data-flown]:focus-visible .btn-morph-to {
-  transform: rotate(40deg) scale(0.3);
-  opacity: 0;
-  transition: none;
 }
 .btn-press[data-fly] .btn-morph-from {
   animation: btn-mail-back 0.5s var(--ease-spring) 0.6s both;
@@ -865,6 +1001,39 @@ body {
 }
 .btn-press[data-fly] .btn-morph-trail path {
   animation: btn-trail-run 0.4s cubic-bezier(0.5, 0, 0.7, 1) 0.32s both;
+}
+/* Le second mouvement ne prend la main qu'après son délai : d'ici là, c'est
+   la fin du décollage (avion parti) qui reste affichée. */
+.btn-press[data-fly]:focus-visible .btn-morph-from {
+  animation: none;
+}
+.btn-press[data-fly]:focus-visible .btn-morph-to {
+  animation:
+    btn-takeoff 0.55s both,
+    btn-landing 0.5s var(--ease-spring) 0.6s forwards;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-press[data-fly]:hover .btn-morph-from {
+    animation: none;
+  }
+  .btn-press[data-fly]:hover .btn-morph-to {
+    animation:
+      btn-takeoff 0.55s both,
+      btn-landing 0.5s var(--ease-spring) 0.6s forwards;
+  }
+}
+@keyframes btn-landing {
+  from {
+    transform: translate(-70%, 70%) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(1px, -1px);
+    opacity: 1;
+  }
 }
 @keyframes btn-takeoff {
   0% {
@@ -1152,8 +1321,22 @@ body {
     transform: none;
     transition: opacity 0.15s ease;
   }
+  /* Le halo du bouton lumineux reste, le reflet ne traverse plus. */
+  .btn-shine::after {
+    display: none;
+  }
+  /* Les gestes des icônes : ni déplacement au survol, ni départ au clic. */
+  .btn-press .btn-icon :is(line, polyline, circle) {
+    transform: none !important;
+    animation: none !important;
+  }
+  .btn-press[data-fly] .btn-icon {
+    animation: none;
+  }
   /* Pas de vol non plus : au clic, l'enveloppe revient simplement. */
   .btn-press[data-fly] .btn-morph > *,
+  .btn-press[data-fly]:hover .btn-morph > *,
+  .btn-press[data-fly]:focus-visible .btn-morph > *,
   .btn-press[data-fly] .btn-morph-trail path {
     animation: none;
   }
