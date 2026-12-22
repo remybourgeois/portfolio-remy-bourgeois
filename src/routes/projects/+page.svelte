@@ -116,10 +116,7 @@
         aria-label="Voir le projet {project.title}"
         use:fanCard
         data-fan={sheets.length + 1}
-        class="group relative bg-white/5 border border-white/10 rounded-3xl overflow-hidden
-               hover:bg-white/[0.08] hover:border-white/20 hover:shadow-glow-card
-               data-[fan-open]:bg-white/[0.08] data-[fan-open]:border-white/20 data-[fan-open]:shadow-glow-card
-               transition-all duration-500 text-left
+        class="group relative card-surface rounded-3xl overflow-hidden text-left
                focus-visible:ring-2 focus-visible:ring-primary"
       >
         <div class="relative h-56 overflow-hidden">

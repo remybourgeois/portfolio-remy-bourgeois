@@ -206,9 +206,9 @@
         <section
           id={format.id}
           aria-labelledby="{format.id}-title"
-          class="h-full flex flex-col rounded-3xl border p-8 scroll-mt-28 {i === 0
-            ? 'border-primary/30 bg-primary/[0.07]'
-            : 'border-white/10 bg-white/5'}"
+          class="h-full flex flex-col rounded-3xl card-surface p-8 scroll-mt-28 {i === 0
+            ? 'card-surface-tint'
+            : ''}"
         >
           <p class="eyebrow text-accent mb-2">{format.label}</p>
           <h2 id="{format.id}-title" class="text-xl font-semibold mb-3 leading-snug">
@@ -280,9 +280,7 @@
       <SectionTitle class="mb-12">Ce que je défends</SectionTitle>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {#each CONVICTIONS as conviction (conviction)}
-          <p
-            class="rounded-2xl border border-white/10 bg-white/5 p-6 text-white/70 text-sm leading-relaxed"
-          >
+          <p class="rounded-2xl card-surface p-6 text-white/70 text-sm leading-relaxed">
             {conviction}
           </p>
         {/each}
@@ -304,8 +302,7 @@
           <li use:seen class="terrain-step" style:--i={i}>
             <a
               href="/projects/{terrain.slug}"
-              class="group flex h-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-6
-                     hover:bg-white/[0.08] hover:border-white/20 transition-colors
+              class="group flex h-full flex-col gap-3 rounded-2xl card-surface p-6
                      focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
             >
               <span class="font-mono text-xs text-accent tracking-[0.15em]"

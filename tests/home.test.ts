@@ -279,3 +279,38 @@ test('the dot field stays behind the content and out of the way', async ({ page 
   // Sous le contenu : un z-index négatif, que seul le fond du body précède.
   await expect(field).toHaveCSS('z-index', '-10');
 });
+
+test('a card lights up under the cursor, and stays still when motion is reduced', async ({
+  page,
+  browser
+}) => {
+  const card = page.locator('section[aria-labelledby="audit-title"] .card-surface');
+  await card.scrollIntoViewIfNeeded();
+  // La position est donnée dans le repère de la carte. On vise à nouveau à
+  // chaque essai : la carte finit de monter à son apparition.
+  await expect
+    .poll(async () => {
+      const at = (await card.boundingBox())!;
+      await page.mouse.move(at.x + 40, at.y + 30);
+      return card.evaluate((node: HTMLElement) => {
+        const left = node.getBoundingClientRect().left;
+        return Math.round(parseFloat(node.style.getPropertyValue('--mx')) + left);
+      });
+    })
+    .toBe(Math.round((await card.boundingBox())!.x + 40));
+  const box = (await card.boundingBox())!;
+  // Le curseur parti loin, la carte rend sa position.
+  await page.mouse.move(box.x + 40, box.y - 600);
+  await expect.poll(() => card.evaluate((node: HTMLElement) => node.style.cssText)).toBe('');
+
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const still = await context.newPage();
+  await still.goto('/');
+  const stillCard = still.locator('section[aria-labelledby="audit-title"] .card-surface');
+  await stillCard.scrollIntoViewIfNeeded();
+  const stillBox = (await stillCard.boundingBox())!;
+  await still.mouse.move(stillBox.x + 40, stillBox.y + 30);
+  await still.waitForTimeout(200);
+  expect(await stillCard.evaluate((node: HTMLElement) => node.style.cssText)).toBe('');
+  await context.close();
+});
