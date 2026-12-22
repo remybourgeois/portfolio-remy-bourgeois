@@ -263,3 +263,19 @@ test('the home page opens in the same cascade as the inner pages', async ({ brow
   await expect(actions).toHaveCSS('opacity', '1');
   await context.close();
 });
+
+test('the dot field stays behind the content and out of the way', async ({ page }) => {
+  const field = page.locator('canvas[data-dot-field]');
+  await expect(field).toHaveCount(1);
+  await expect(field).toHaveAttribute('aria-hidden', 'true');
+  await expect(field).toHaveCSS('pointer-events', 'none');
+  // Il a bien été dimensionné et dessiné : un canvas resté à 300×150 ou vide
+  // voudrait dire que le script n'a pas tourné.
+  const painted = await field.evaluate((node: HTMLCanvasElement) => {
+    const { data } = node.getContext('2d')!.getImageData(0, 0, node.width, node.height);
+    return node.width >= window.innerWidth && data.some((value) => value > 0);
+  });
+  expect(painted).toBe(true);
+  // Sous le contenu : un z-index négatif, que seul le fond du body précède.
+  await expect(field).toHaveCSS('z-index', '-10');
+});

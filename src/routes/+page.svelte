@@ -190,7 +190,7 @@
   })}<\/script>`}
 </svelte:head>
 
-<div class="relative min-h-screen bg-canvas text-white">
+<div class="relative min-h-screen text-white">
   <!-- Sentinelle pour le bouton back-to-top (≈400px du haut) -->
   <div
     bind:this={topSentinel}
