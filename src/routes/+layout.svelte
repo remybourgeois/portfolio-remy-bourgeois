@@ -5,6 +5,7 @@
   import Nav from '#lib/components/Nav.svelte';
   import SiteFooter from '#lib/components/SiteFooter.svelte';
   import DotField from '#lib/components/DotField.svelte';
+  import SurfaceSwitcher from '#lib/components/SurfaceSwitcher.svelte';
   import { audioStore } from '#lib/stores/audio.ts';
   import { browser } from '$app/env';
   import { onNavigate } from '$app/navigation';
@@ -73,6 +74,7 @@
 <!-- Fond en trame de points, partout sauf sur l'intro qui a sa scène WebGL. -->
 {#if !isIntro}
   <DotField />
+  <SurfaceSwitcher />
 {/if}
 <Nav />
 {@render children()}

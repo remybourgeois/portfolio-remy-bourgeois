@@ -1,0 +1,80 @@
+/* src/proto-surfaces.css — PROTOTYPE, à ne pas merger.
+   Trois fonds de blocs à comparer en vrai, choisis par `SurfaceSwitcher`
+   (attribut `data-surface` sur <html>). Les valeurs sont écrites en dur : le
+   fond retenu sera réécrit avec les rôles du thème. */
+
+/* ── A : liquid glass ── */
+html[data-surface='a'] :is(.bg-white\/5.border:not(.rounded-full), .bg-primary\/\[0\.07\]) {
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.11),
+    rgb(255 255 255 / 0.025) 40%,
+    rgb(255 255 255 / 0.07)
+  ) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(180%) brightness(1.25);
+  backdrop-filter: blur(5px) saturate(180%) brightness(1.25);
+  border-color: rgb(255 255 255 / 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    inset 0 0 28px rgb(255 255 255 / 0.035),
+    0 24px 60px -24px rgb(0 0 0 / 0.7) !important;
+}
+html[data-surface='a'] .bg-primary\/\[0\.07\] {
+  background: linear-gradient(
+    135deg,
+    rgb(112 107 254 / 0.22),
+    rgb(112 107 254 / 0.07) 45%,
+    rgb(112 107 254 / 0.14)
+  ) !important;
+  border-color: rgb(168 165 255 / 0.35) !important;
+}
+
+/* ── B : surface mate ── */
+html[data-surface='b'] :is(.bg-white\/5.border:not(.rounded-full), .bg-primary\/\[0\.07\]) {
+  background: linear-gradient(160deg, #14102a, #0b091a) !important;
+  border-color: rgb(255 255 255 / 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 20px 50px -24px rgb(0 0 0 / 0.8) !important;
+}
+html[data-surface='b'] .bg-primary\/\[0\.07\] {
+  background: linear-gradient(160deg, #1d1848, #120f30) !important;
+  border-color: rgb(112 107 254 / 0.4) !important;
+}
+
+/* ── C : halo au curseur ── `--mx` et `--my` sont posés par le sélecteur. */
+html[data-surface='c'] :is(.bg-white\/5.border:not(.rounded-full), .bg-primary\/\[0\.07\]) {
+  border-color: transparent !important;
+  background:
+    radial-gradient(
+        420px circle at var(--mx, -999px) var(--my, -999px),
+        rgb(112 107 254 / 0.16),
+        transparent 65%
+      )
+      padding-box,
+    linear-gradient(#0a0a13, #0a0a13) padding-box,
+    radial-gradient(
+        320px circle at var(--mx, -999px) var(--my, -999px),
+        rgb(168 165 255 / 0.95),
+        rgb(255 255 255 / 0.09) 70%
+      )
+      border-box !important;
+  box-shadow: 0 20px 50px -24px rgb(0 0 0 / 0.8) !important;
+}
+html[data-surface='c'] .bg-primary\/\[0\.07\] {
+  background:
+    radial-gradient(
+        420px circle at var(--mx, -999px) var(--my, -999px),
+        rgb(112 107 254 / 0.22),
+        transparent 65%
+      )
+      padding-box,
+    linear-gradient(#100e26, #100e26) padding-box,
+    radial-gradient(
+        320px circle at var(--mx, -999px) var(--my, -999px),
+        rgb(168 165 255 / 0.95),
+        rgb(112 107 254 / 0.35) 70%
+      )
+      border-box !important;
+}
