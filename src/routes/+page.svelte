@@ -371,8 +371,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           {#each TESTIMONIALS as t, i (t.id)}
             <div
-              class="reveal-item flex flex-col bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all duration-300 h-fit {i ===
-                1 || i === 4
+              class="reveal-item flex flex-col card-surface rounded-2xl p-5 h-fit {i === 1 ||
+              i === 4
                 ? 'lg:mt-10'
                 : ''}"
               style:--i={Math.min(i, 5)}
@@ -449,7 +449,7 @@
             <div
               use:tapFeedback
               style:--i={Math.min(i, 5)}
-              class="tap-card reveal-item group relative flex flex-col items-center text-center p-6 md:p-8 rounded-xl bg-white/5 border border-white/10 shadow-glow-primary mouse:hover:translate-y-[-4px] transition-all duration-300"
+              class="tap-card reveal-item group relative flex flex-col items-center text-center p-6 md:p-8 rounded-xl card-surface mouse:hover:translate-y-[-4px] transition-all duration-300"
             >
               <div
                 class="tap-icon icon-settle relative mb-4 p-3 bg-white/10 rounded-full w-fit mouse:group-hover:rotate-[15deg] transition-transform duration-300 shadow-glow-primary"
@@ -473,7 +473,7 @@
           {#each impacts as item, i (item.label)}
             <div
               style:--i={i}
-              class="reveal-item flex flex-col items-center text-center p-4 sm:p-6 rounded-xl bg-white/5 border border-white/10"
+              class="reveal-item flex flex-col items-center text-center p-4 sm:p-6 rounded-xl card-surface"
             >
               <span class="text-4xl md:text-5xl font-bold text-white mb-2">
                 <AnimatedCounter end={item.value} suffix={item.suffix} />
@@ -502,7 +502,7 @@
             <div
               use:fanCard={{ watch: '.fan-stage', video: false }}
               data-fan={sheets.length + 1}
-              class="w-full bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:bg-white/[0.07] transition-all duration-500 group"
+              class="w-full card-surface rounded-3xl overflow-hidden group"
             >
               <div class="flex flex-col lg:flex-row">
                 <div
@@ -624,7 +624,7 @@
       <section class="w-full pt-20" aria-labelledby="audit-title">
         <SectionTitle align="center" id="audit-title" class="mb-16">{AUDIT_TITLE}</SectionTitle>
         <div
-          class="rounded-3xl border border-primary/30 bg-primary/[0.07] p-6 sm:p-8 md:p-12 flex flex-col md:flex-row md:items-center gap-8"
+          class="rounded-3xl card-surface card-surface-tint p-6 sm:p-8 md:p-12 flex flex-col md:flex-row md:items-center gap-8"
         >
           <div class="flex-1 min-w-0">
             <h3 class="text-2xl md:text-3xl font-semibold text-white leading-snug mb-4">

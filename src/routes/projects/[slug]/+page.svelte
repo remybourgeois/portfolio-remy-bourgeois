@@ -486,17 +486,17 @@
          écran, en haut sur téléphone. C'est le fait à retenir, et en troisième
          position il arrivait après la liste des outils. -->
     <dl class="bref grid gap-4 md:grid-cols-3 md:gap-6">
-      <div class="rounded-2xl border border-primary/30 bg-primary/[0.07] p-6">
+      <div class="rounded-2xl card-surface card-surface-tint p-6">
         <dt class="eyebrow text-accent mb-3">Impact</dt>
         <dd class="text-base text-white leading-relaxed font-medium">
           {project.summary.impact}
         </dd>
       </div>
-      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <div class="rounded-2xl card-surface p-6">
         <dt class="eyebrow text-white/60 mb-3">Contexte</dt>
         <dd class="text-sm text-white/70 leading-relaxed">{project.summary.context}</dd>
       </div>
-      <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+      <div class="rounded-2xl card-surface p-6">
         <dt class="eyebrow text-white/60 mb-3">Stack &amp; méthodes</dt>
         <dd>
           <ul use:seen class="tag-cascade flex flex-wrap gap-2">
