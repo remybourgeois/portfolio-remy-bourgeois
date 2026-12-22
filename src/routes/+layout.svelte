@@ -4,6 +4,8 @@
   import '@fontsource-variable/dm-sans'; // DM Sans auto-hébergée (plus de Google Fonts)
   import Nav from '#lib/components/Nav.svelte';
   import SiteFooter from '#lib/components/SiteFooter.svelte';
+  import DotField from '#lib/components/DotField.svelte';
+  import CardHalo from '#lib/components/CardHalo.svelte';
   import { audioStore } from '#lib/stores/audio.ts';
   import { browser } from '$app/env';
   import { onNavigate } from '$app/navigation';
@@ -69,6 +71,12 @@
 >
   {isIntro ? 'Accéder au portfolio' : 'Passer au contenu'}
 </a>
+<!-- Fond en trame de points et halo des cartes, partout sauf sur l'intro qui
+     a sa scène WebGL. -->
+{#if !isIntro}
+  <DotField />
+  <CardHalo />
+{/if}
 <Nav />
 {@render children()}
 {#if !isIntro}

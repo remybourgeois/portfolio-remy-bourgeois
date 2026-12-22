@@ -88,6 +88,43 @@
   font-weight: 600;
 }
 
+/* ── Carte ──
+   Le fond de tous les blocs du site : un panneau opaque, presque noir, dont
+   la bordure et une lueur violette s'allument là où passe le curseur. Opaque
+   pour que le texte reste lisible sur la trame de points qui passe derrière.
+   `--mx` et `--my` sont la position du curseur dans le repère de la carte,
+   posées par `CardHalo` ; sans elles (tactile, mouvement réduit, curseur
+   loin) les deux dégradés sont hors champ et il reste le panneau et son
+   filet. Trois calques : la lueur et le panneau s'arrêtent à la bordure, le
+   troisième la peint. `card-surface-tint` est la version violette, pour le
+   bloc qu'une page met en avant (l'audit, l'impact d'un projet). */
+@utility card-surface {
+  --card-panel: color-mix(in srgb, var(--color-primary) 4%, var(--color-overlay));
+  --card-glow: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --card-edge: color-mix(in srgb, var(--color-white) 9%, transparent);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(
+        420px circle at var(--mx, -999px) var(--my, -999px),
+        var(--card-glow),
+        transparent 65%
+      )
+      padding-box,
+    linear-gradient(var(--card-panel), var(--card-panel)) padding-box,
+    radial-gradient(
+        320px circle at var(--mx, -999px) var(--my, -999px),
+        color-mix(in srgb, var(--color-accent) 95%, transparent),
+        var(--card-edge) 70%
+      )
+      border-box;
+  box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--color-black) 80%, transparent);
+}
+@utility card-surface-tint {
+  --card-panel: color-mix(in srgb, var(--color-primary) 11%, var(--color-overlay));
+  --card-glow: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --card-edge: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
 body {
   margin: 0;
   background-color: var(--color-canvas);

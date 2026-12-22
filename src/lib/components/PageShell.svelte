@@ -14,7 +14,9 @@
   let { children }: { children: Snippet } = $props();
 </script>
 
-<main id="main-content" class="min-h-screen bg-canvas text-white">
+<!-- Pas de `bg-canvas` ici : le fond est celui du `body`, et `DotField` se
+     glisse entre les deux. -->
+<main id="main-content" class="min-h-screen text-white">
   <!-- `page-cascade` : à l'ouverture, le fil d'Ariane, le titre, l'accroche
        puis le contenu arrivent l'un après l'autre (app.css, « Ouverture de
        page »). `appearText` prend le relais pour le texte situé plus bas, qui

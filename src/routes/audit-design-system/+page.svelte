@@ -115,7 +115,7 @@
       <SectionTitle class="mb-12">Ce que vous recevez</SectionTitle>
       <ul use:seen class="list-cascade grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
         {#each AUDIT_DELIVERABLES as item, i (item)}
-          <li class="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-6">
+          <li class="flex flex-col gap-3 rounded-2xl card-surface p-6">
             <span class="font-mono text-xs text-accent tracking-[0.15em]" aria-hidden="true"
               >{String(i + 1).padStart(2, '0')}</span
             >

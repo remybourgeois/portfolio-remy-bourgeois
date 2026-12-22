@@ -263,3 +263,54 @@ test('the home page opens in the same cascade as the inner pages', async ({ brow
   await expect(actions).toHaveCSS('opacity', '1');
   await context.close();
 });
+
+test('the dot field stays behind the content and out of the way', async ({ page }) => {
+  const field = page.locator('canvas[data-dot-field]');
+  await expect(field).toHaveCount(1);
+  await expect(field).toHaveAttribute('aria-hidden', 'true');
+  await expect(field).toHaveCSS('pointer-events', 'none');
+  // Il a bien été dimensionné et dessiné : un canvas resté à 300×150 ou vide
+  // voudrait dire que le script n'a pas tourné.
+  const painted = await field.evaluate((node: HTMLCanvasElement) => {
+    const { data } = node.getContext('2d')!.getImageData(0, 0, node.width, node.height);
+    return node.width >= window.innerWidth && data.some((value) => value > 0);
+  });
+  expect(painted).toBe(true);
+  // Sous le contenu : un z-index négatif, que seul le fond du body précède.
+  await expect(field).toHaveCSS('z-index', '-10');
+});
+
+test('a card lights up under the cursor, and stays still when motion is reduced', async ({
+  page,
+  browser
+}) => {
+  const card = page.locator('section[aria-labelledby="audit-title"] .card-surface');
+  await card.scrollIntoViewIfNeeded();
+  // La position est donnée dans le repère de la carte. On vise à nouveau à
+  // chaque essai : la carte finit de monter à son apparition.
+  await expect
+    .poll(async () => {
+      const at = (await card.boundingBox())!;
+      await page.mouse.move(at.x + 40, at.y + 30);
+      return card.evaluate((node: HTMLElement) => {
+        const left = node.getBoundingClientRect().left;
+        return Math.round(parseFloat(node.style.getPropertyValue('--mx')) + left);
+      });
+    })
+    .toBe(Math.round((await card.boundingBox())!.x + 40));
+  const box = (await card.boundingBox())!;
+  // Le curseur parti loin, la carte rend sa position.
+  await page.mouse.move(box.x + 40, box.y - 600);
+  await expect.poll(() => card.evaluate((node: HTMLElement) => node.style.cssText)).toBe('');
+
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const still = await context.newPage();
+  await still.goto('/');
+  const stillCard = still.locator('section[aria-labelledby="audit-title"] .card-surface');
+  await stillCard.scrollIntoViewIfNeeded();
+  const stillBox = (await stillCard.boundingBox())!;
+  await still.mouse.move(stillBox.x + 40, stillBox.y + 30);
+  await still.waitForTimeout(200);
+  expect(await stillCard.evaluate((node: HTMLElement) => node.style.cssText)).toBe('');
+  await context.close();
+});
