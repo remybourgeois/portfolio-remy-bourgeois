@@ -108,7 +108,7 @@
 <main
   id="main-content"
   bind:this={stage}
-  class="relative isolate overflow-hidden min-h-svh bg-canvas text-white flex items-center justify-center px-6 pt-32 pb-24"
+  class="relative isolate overflow-hidden min-h-svh text-white flex items-center justify-center px-6 pt-32 pb-24"
 >
   <!-- L'avion et son sillage : décor pur, hors du flux et hors de l'arbre
        d'accessibilité. Ils ne captent aucun clic. -->
