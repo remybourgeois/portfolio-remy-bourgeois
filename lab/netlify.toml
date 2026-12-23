@@ -28,6 +28,17 @@
   to = "https://only-racing.remybourgeois.com/"
   status = 302
 
+# Only Riding, même principe : son propre site Netlify
+# (only-riding.remybourgeois.com), et un raccourci à partager ici.
+[[redirects]]
+  from = "/only-riding"
+  to = "https://only-riding.remybourgeois.com/"
+  status = 302
+[[redirects]]
+  from = "/only-riding/*"
+  to = "https://only-riding.remybourgeois.com/"
+  status = 302
+
 [[headers]]
   for = "/fonts/*"
   [headers.values]
